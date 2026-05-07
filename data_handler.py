@@ -98,3 +98,8 @@ class DataHandler():
     def fetch_branch_supplier_data():
         return db.fetch_all("SELECT * FROM branch_supplier")
 
+    @staticmethod
+    def update_emp_data(new_emp_data):
+        db.execute_query(f"UPDATE employee SET {", ".join(new_emp_data["set_clauses"])} WHERE emp_id = ?"
+        , tuple(new_emp_data["params"]))
+

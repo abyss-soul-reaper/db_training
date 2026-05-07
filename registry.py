@@ -16,22 +16,22 @@ class Registry:
             self.operations_enum.ADD_BRANCH_SUPPLIER_DATA: self.controller.interface.include_branch_supplier_data,
 
             # =====                                 FETCH DATA HANDLERS                                     =====
-            self.operations_enum.SHOW_EMPLOYEES_DATA         :             self.controller.insert_handler.fetch_emp_data,
-            self.operations_enum.SHOW_BRANCHES_DATA          :          self.controller.insert_handler.fetch_branch_data,
-            self.operations_enum.SHOW_CLIENTS_DATA           :          self.controller.insert_handler.fetch_client_data,
-            self.operations_enum.SHOW_WORKS_WITH_DATA        :      self.controller.insert_handler.fetch_works_with_data,
-            self.operations_enum.SHOW_BRANCHES_SUPPLIERS_DATA: self.controller.insert_handler.fetch_branch_supplier_data
+            self.operations_enum.SHOW_EMPLOYEES_DATA         :             self.controller.data_handler.fetch_emp_data,
+            self.operations_enum.SHOW_BRANCHES_DATA          :          self.controller.data_handler.fetch_branch_data,
+            self.operations_enum.SHOW_CLIENTS_DATA           :          self.controller.data_handler.fetch_client_data,
+            self.operations_enum.SHOW_WORKS_WITH_DATA        :      self.controller.data_handler.fetch_works_with_data,
+            self.operations_enum.SHOW_BRANCHES_SUPPLIERS_DATA: self.controller.data_handler.fetch_branch_supplier_data
         }
         return DATA_SOURCE_HANDLERS
 
     def data_operation_handlers(self):
         DATA_OPERATION_HANDLERS = {
             # =====                                 INSERT DATA HANDLERS                                     =====
-            self.operations_enum.ADD_EMPLOYEE_DATA       :             self.controller.insert_handler.insert_emp_data,
-            self.operations_enum.ADD_BRANCH_DATA         :          self.controller.insert_handler.insert_branch_data,
-            self.operations_enum.ADD_CLIENT_DATA         :          self.controller.insert_handler.insert_client_data,
-            self.operations_enum.ADD_WORKS_WITH_DATA     :      self.controller.insert_handler.insert_works_with_data,
-            self.operations_enum.ADD_BRANCH_SUPPLIER_DATA: self.controller.insert_handler.insert_branch_supplier_data,
+            self.operations_enum.ADD_EMPLOYEE_DATA       :             self.controller.data_handler.insert_emp_data,
+            self.operations_enum.ADD_BRANCH_DATA         :          self.controller.data_handler.insert_branch_data,
+            self.operations_enum.ADD_CLIENT_DATA         :          self.controller.data_handler.insert_client_data,
+            self.operations_enum.ADD_WORKS_WITH_DATA     :      self.controller.data_handler.insert_works_with_data,
+            self.operations_enum.ADD_BRANCH_SUPPLIER_DATA: self.controller.data_handler.insert_branch_supplier_data,
 
             # =====                                 SHOW DATA HANDLERS                                     =====
             self.operations_enum.SHOW_EMPLOYEES_DATA         :             self.controller.interface.show_emp_data,

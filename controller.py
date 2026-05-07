@@ -8,9 +8,9 @@ from context         import SystemContext
 class Controller:
     def __init__(self):
         self.interface      = InterFace()
+        self.data_handler   = DataHandler()
         self.registry       = Registry(self)
         self.system_context = SystemContext()
-        self.insert_handler = DataHandler()
         self.dispatcher     = Dispatcher(self.registry)
 
     def select_operation(self):
@@ -24,6 +24,9 @@ class Controller:
             self.dispatcher.execute(operation)
 
 Controller().run_cycle()
+
+# data = Controller().interface.update_emp_data()
+# Controller().data_handler.update_emp_data(data)
 
 
 

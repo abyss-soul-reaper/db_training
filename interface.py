@@ -245,37 +245,171 @@ SUPPLY TYPE: ({branch_supplier["supply_type"]})
 
     @staticmethod
     def update_emp_data():
-        emp_id     =        input("New employee ID (leave blank to skip): ").strip()
+        updates = []
+        values  = []
+
+        emp_id = input("Enter employee ID: ").strip()
+        while not emp_id.isdigit():
+            emp_id = input("Enter employee ID Correctly e.g.(101): ").strip()
+
         first_name =         input("New first name (leave blank to skip): ").strip()
+        if first_name:
+            updates.append("first_name = ?")
+            values.append(first_name)
+
         last_name  =          input("New last name (leave blank to skip): ").strip()
+        if last_name:
+            updates.append("last_name = ?")
+            values.append(last_name)
+
         birth_date =         input("New birth date (leave blank to skip): ").strip()
+        if birth_date:
+            updates.append("birth_date = ?")
+            values.append(birth_date)
+
         sex        =                input("New sex (leave blank to skip): ").strip()
+        if sex:
+            updates.append("sex = ?")
+            values.append(sex)
+
         salary     =             input("New salary (leave blank to skip): ").strip()
+        if salary:
+            updates.append("salary = ?")
+            values.append(salary)
+
         super_id   =      input("New supervisor ID (leave blank to skip): ").strip()
+        if super_id:
+            updates.append("super_id = ?")
+            values.append(super_id)
+
+        if updates:
+            values.append(emp_id)
+        
+        update_data = {
+            "set_clauses": updates,
+            "params": values
+        }
+
+        return update_data
 
     @staticmethod
     def update_branch_data():
-        branch_id      =          input("New branch ID (leave blank to skip): ").strip()
+        updates = []
+        values  = []
+        
+        branch_id = input("Enter branch ID: ").strip()
+        while not branch_id.isdigit():
+            branch_id = input("Enter branch ID correctly e.g.(1,2,3,4...): ").strip()
+
         branch_name    =        input("New branch name (leave blank to skip): ").strip()
+        if branch_name:
+            updates.append("branch_name = ?")
+            values.append(branch_name)
+
         mgr_id         =         input("New manager ID (leave blank to skip): ").strip()
+        if mgr_id:
+            updates.append("mgr_id = ?")
+            values.append(mgr_id)
+
         mgr_start_date = input("New manager start date (leave blank to skip): ").strip()
+        if mgr_start_date:
+            updates.append("mgr_start_date = ?")
+            values.append(mgr_start_date)
+
+        if updates:
+            values.append(branch_id)
+        
+        update_data = {
+            "set_clauses": updates,
+            "params": values
+        }
+
+        return update_data
+
 
     @staticmethod
     def update_client_data():
-        client_id      =   input("New client ID (leave blank to skip): ").strip()
+        updates = []
+        values  = []
+
+        client_id = input("Enter client ID: ").strip()
+        while not client_id.isdigit():
+            client_id = input("Enter client ID correctly e.g.(111): ").strip()
+
         client_name    = input("New client name (leave blank to skip): ").strip()
+        if client_name:
+            updates.append("client_name = ?")
+            values.append(client_name)
+
         branch_id      =   input("New branch ID (leave blank to skip): ").strip()
+        if branch_id:
+            updates.append("branch_id = ?")
+            values.append(branch_id)
+
+        if updates:
+            values.append(client_id)
+        
+        update_data = {
+            "set_clauses": updates,
+            "params": values
+        }
+
+        return update_data
 
     @staticmethod
     def update_works_with_data():
-        emp_id      = input("New employee ID (leave blank to skip): ").strip()
-        client_id   =   input("New client ID (leave blank to skip): ").strip()
+        updates = []
+        values  = []
+
+        emp_id = input("Enter employee ID: ").strip()
+        while not emp_id.isdigit():
+            emp_id = input("Enter employee ID Correctly e.g.(101): ").strip()
+
+        client_id = input("Enter client ID: ").strip()
+        while not client_id.isdigit():
+            client_id = input("Enter client ID correctly e.g.(111): ").strip()
+
         total_sales = input("New total sales (leave blank to skip): ").strip()
+        if total_sales:
+            updates.append("total_sales = ?")
+            values.append(total_sales)
+
+
+        if updates:
+            values.append((emp_id, client_id))
+        
+        update_data = {
+            "set_clauses": updates,
+            "params": values
+        }
+
+        return update_data
 
     @staticmethod
     def update_branch_supplier_data():
-        branch_id     =       input("New branch ID (leave blank to skip): ").strip()
-        supplier_name =   input("New supplier name (leave blank to skip): ").strip()
-        supply_type   =     input("New supply type (leave blank to skip): ").strip()
+        updates = []
+        values  = []
 
+        branch_id = input("Enter branch ID: ").strip()
+        while not branch_id.isdigit():
+            branch_id = input("Enter branch ID correctly e.g.(1,2,3,4...): ").strip()
+
+        supplier_name = input("Enter supplier name: ").strip().title()
+        while not supplier_name.isascii():
+            supplier_name = input("Enter supplier name correctly e.g.(Hammer mill): ").strip().title()
+
+        supply_type   =     input("New supply type (leave blank to skip): ").strip()
+        if supply_type:
+            updates.append("supply_type = ?")
+            values.append(supply_type)
+
+        if updates:
+            values.append((branch_id, supplier_name))
+        
+        update_data = {
+            "set_clauses": updates,
+            "params": values
+        }
+
+        return update_data
 
