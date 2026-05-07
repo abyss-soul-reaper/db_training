@@ -1,6 +1,6 @@
 import re
-from helper import *
-from operations_enum import *
+from   helper          import *
+from   operations_enum import *
 
 NAME_PATTERN = re.compile(r"[A-Za-z]+(?:\s[A-Za-z]+)*")
 BIRTH_PATTERN = re.compile(r"^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$")
@@ -243,5 +243,39 @@ SUPPLY TYPE: ({branch_supplier["supply_type"]})
 """)
             print("-"*30)
 
+    @staticmethod
+    def update_emp_data():
+        emp_id     =        input("New employee ID (leave blank to skip): ").strip()
+        first_name =         input("New first name (leave blank to skip): ").strip()
+        last_name  =          input("New last name (leave blank to skip): ").strip()
+        birth_date =         input("New birth date (leave blank to skip): ").strip()
+        sex        =                input("New sex (leave blank to skip): ").strip()
+        salary     =             input("New salary (leave blank to skip): ").strip()
+        super_id   =      input("New supervisor ID (leave blank to skip): ").strip()
+
+    @staticmethod
+    def update_branch_data():
+        branch_id      =          input("New branch ID (leave blank to skip): ").strip()
+        branch_name    =        input("New branch name (leave blank to skip): ").strip()
+        mgr_id         =         input("New manager ID (leave blank to skip): ").strip()
+        mgr_start_date = input("New manager start date (leave blank to skip): ").strip()
+
+    @staticmethod
+    def update_client_data():
+        client_id      =   input("New client ID (leave blank to skip): ").strip()
+        client_name    = input("New client name (leave blank to skip): ").strip()
+        branch_id      =   input("New branch ID (leave blank to skip): ").strip()
+
+    @staticmethod
+    def update_works_with_data():
+        emp_id      = input("New employee ID (leave blank to skip): ").strip()
+        client_id   =   input("New client ID (leave blank to skip): ").strip()
+        total_sales = input("New total sales (leave blank to skip): ").strip()
+
+    @staticmethod
+    def update_branch_supplier_data():
+        branch_id     =       input("New branch ID (leave blank to skip): ").strip()
+        supplier_name =   input("New supplier name (leave blank to skip): ").strip()
+        supply_type   =     input("New supply type (leave blank to skip): ").strip()
 
 
