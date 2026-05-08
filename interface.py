@@ -374,9 +374,9 @@ SUPPLY TYPE: ({branch_supplier["supply_type"]})
             updates.append("total_sales = ?")
             values.append(total_sales)
 
-
         if updates:
-            values.append((emp_id, client_id))
+            values.extend([emp_id, client_id])
+
         
         update_data = {
             "set_clauses": updates,
@@ -404,7 +404,7 @@ SUPPLY TYPE: ({branch_supplier["supply_type"]})
             values.append(supply_type)
 
         if updates:
-            values.append((branch_id, supplier_name))
+            values.extend([branch_id, supplier_name])
         
         update_data = {
             "set_clauses": updates,

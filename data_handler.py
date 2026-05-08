@@ -103,3 +103,25 @@ class DataHandler():
         db.execute_query(f"UPDATE employee SET {", ".join(new_emp_data["set_clauses"])} WHERE emp_id = ?"
         , tuple(new_emp_data["params"]))
 
+    @staticmethod
+    def update_branch_data(new_branch_data):
+        db.execute_query(f"UPDATE branch SET {", ".join(new_branch_data["set_clauses"])} WHERE branch_id = ?"
+        , tuple(new_branch_data["params"]))
+
+    @staticmethod
+    def update_client_data(new_client_data):
+        db.execute_query(f"UPDATE client SET {", ".join(new_client_data["set_clauses"])} WHERE client_id = ?"
+        , tuple(new_client_data["params"]))
+
+    @staticmethod
+    def update_works_with_data(new_works_with_data):
+        db.execute_query(f"UPDATE works_with SET {", ".join(new_works_with_data["set_clauses"])} WHERE emp_id = ?"\
+        "AND client_id = ?"
+        , tuple(new_works_with_data["params"]))
+
+    @staticmethod
+    def update_branch_supplier_data(new_branch_supplier_data):
+        db.execute_query(f"UPDATE branch_supplier SET {", ".join(new_branch_supplier_data["set_clauses"])} WHERE branch_id = ?"\
+        "AND supplier_name = ?"
+        , tuple(new_branch_supplier_data["params"]))
+
