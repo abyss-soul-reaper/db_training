@@ -326,7 +326,6 @@ SUPPLY TYPE: ({branch_supplier["supply_type"]})
 
         return update_data
 
-
     @staticmethod
     def update_client_data():
         updates = []
@@ -377,7 +376,7 @@ SUPPLY TYPE: ({branch_supplier["supply_type"]})
         if updates:
             values.extend([emp_id, client_id])
 
-        
+
         update_data = {
             "set_clauses": updates,
             "params": values

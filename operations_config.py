@@ -103,6 +103,40 @@ OPERATIONS_CONFIG = {
     },
     
     # ==== UPDATE DATA OPERATIONS ====
+    OperationsEnum.UPDATE_EMPLOYEE_DATA: {
+        "DATA_SOURCE": True,
+        "DATA_OPERATION": True,
+
+        "SYSTEM_OPERATION": False
+    },
+
+    OperationsEnum.UPDATE_BRANCH_DATA: {
+        "DATA_SOURCE": True,
+        "DATA_OPERATION": True,
+
+        "SYSTEM_OPERATION": False
+    },
+
+    OperationsEnum.UPDATE_CLIENT_DATA: {
+        "DATA_SOURCE": True,
+        "DATA_OPERATION": True,
+
+        "SYSTEM_OPERATION": False
+    },
+
+    OperationsEnum.UPDATE_WORKS_WITH_DATA: {
+        "DATA_SOURCE": True,
+        "DATA_OPERATION": True,
+
+        "SYSTEM_OPERATION": False
+    },
+
+    OperationsEnum.UPDATE_BRANCH_SUPPLIER_DATA: {
+        "DATA_SOURCE": True,
+        "DATA_OPERATION": True,
+
+        "SYSTEM_OPERATION": False
+    },
     
     # ==== DELETE DATA OPERATIONS ====
 

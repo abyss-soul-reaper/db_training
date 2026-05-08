@@ -23,7 +23,7 @@ class Controller:
             
             self.dispatcher.execute(operation)
 
-# Controller().run_cycle()
+Controller().run_cycle()
 
 # data = Controller().interface.update_works_with_data()
 # Controller().data_handler.update_works_with_data(data)
