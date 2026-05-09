@@ -98,6 +98,7 @@ class DataHandler():
     def fetch_branch_supplier_data():
         return db.fetch_all("SELECT * FROM branch_supplier")
 
+    # =====     UPDATE DATA HANDLERS      =====
     @staticmethod
     def update_emp_data(new_emp_data):
         db.execute_query(f"UPDATE employee SET {", ".join(new_emp_data["set_clauses"])} WHERE emp_id = ?"
@@ -125,3 +126,30 @@ class DataHandler():
         "AND supplier_name = ?"
         , tuple(new_branch_supplier_data["params"]))
 
+    # =====     DELETE DATA HANDLERS      =====
+    @staticmethod
+    def delete_emp_data(new_emp_data):
+        db.execute_query(f"DELETE FROM employee WHERE emp_id = ?"
+        , tuple(new_emp_data["params"]))
+
+    @staticmethod
+    def delete_branch_data(new_branch_data):
+        db.execute_query(f"DELETE FROM branch WHERE branch_id = ?"
+        , tuple(new_branch_data["params"]))
+
+    @staticmethod
+    def delete_client_data(new_client_data):
+        db.execute_query(f"DELETE FROM client WHERE client_id = ?"
+        , tuple(new_client_data["params"]))
+
+    @staticmethod
+    def delete_works_with_data(new_works_with_data):
+        db.execute_query(f"DELETE FROM works_with WHERE emp_id = ?"\
+        "AND client_id = ?"
+        , tuple(new_works_with_data["params"]))
+
+    @staticmethod
+    def delete_branch_supplier_data(new_branch_supplier_data):
+        db.execute_query(f"DELETE FROM branch_supplier WHERE branch_id = ?"\
+        "AND supplier_name = ?"
+        , tuple(new_branch_supplier_data["params"]))

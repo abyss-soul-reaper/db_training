@@ -10,6 +10,7 @@ class InterFace:
     def __init__(self):
         self.operation_enum = OperationsEnum
 
+    # =====     INCLUDE DATA HANDLERS      =====
     @staticmethod
     def include_emp_data():
         emp_id = input("Enter employee ID: ").strip()
@@ -143,32 +144,7 @@ class InterFace:
 
         return branch_supplier_data
     
-    def show_operations(self, operation):
-        operations     = get_operation_actions(operation)
-        OPERATIONS_MAP = operations_map(operations)
-
-        print(f"\n----- {operation.value.replace("_", " ")} -----")
-        for idx, operation in OPERATIONS_MAP.items():
-            print(f"\n.{idx}- {operation.value.replace("_", " ").center(30, "-")}")
-        print("-"*50)
-        
-        return OPERATIONS_MAP
-
-    def select_operation(self, operation):
-        OPERATIONS_MAP = self.show_operations(operation)
-
-        while True:
-            try:
-                choice = int(input("\nSelect operation: ").strip())
-
-                if choice in OPERATIONS_MAP:
-                    return OPERATIONS_MAP[choice]
-                else:
-                    print("Invalid choice! Please select a valid operation.")
-
-            except ValueError:
-                print("Please enter a number corresponding to the operations.")
-
+    # =====     FETCH DATA HANDLERS      =====
     @staticmethod
     def show_emp_data(emp_data):
         print("-"*30)
@@ -243,6 +219,7 @@ SUPPLY TYPE: ({branch_supplier["supply_type"]})
 """)
             print("-"*30)
 
+    # =====     NEW DATA HANDLERS      =====
     @staticmethod
     def update_emp_data():
         updates = []
@@ -411,4 +388,31 @@ SUPPLY TYPE: ({branch_supplier["supply_type"]})
         }
 
         return update_data
+
+    # =====     OPERATIONS HANDLERS     =====
+    def show_operations(self, operation):
+        operations     = get_operation_actions(operation)
+        OPERATIONS_MAP = operations_map(operations)
+
+        print(f"\n----- {operation.value.replace("_", " ")} -----")
+        for idx, operation in OPERATIONS_MAP.items():
+            print(f"\n.{idx}- {operation.value.replace("_", " ").center(30, "-")}")
+        print("-"*50)
+        
+        return OPERATIONS_MAP
+
+    def select_operation(self, operation):
+        OPERATIONS_MAP = self.show_operations(operation)
+
+        while True:
+            try:
+                choice = int(input("\nSelect operation: ").strip())
+
+                if choice in OPERATIONS_MAP:
+                    return OPERATIONS_MAP[choice]
+                else:
+                    print("Invalid choice! Please select a valid operation.")
+
+            except ValueError:
+                print("Please enter a number corresponding to the operations.")
 
