@@ -1,4 +1,5 @@
 from operations_enum import OperationsEnum
+from validation import *
 
 class Registry:
     def __init__(self, controller):
@@ -64,3 +65,13 @@ class Registry:
         #     self.operations_enum.ADD_DATA: self.controller.system_context.change_context_status
         # }
         # return SYSTEM_OPERATION_HANDLERS
+
+    def validate_handlers(self):
+        VALIDATE_HANDLERS = {
+            "name"  :    validate_name,
+            "number":  validate_number,
+            "date"  :    validate_date,
+            "sex"   :     validate_sex
+        }
+        
+        return VALIDATE_HANDLERS
