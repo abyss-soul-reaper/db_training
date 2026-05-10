@@ -128,28 +128,28 @@ class DataHandler():
 
     # =====     DELETE DATA HANDLERS      =====
     @staticmethod
-    def delete_emp_data(new_emp_data):
+    def delete_emp_data(emp_data):
         db.execute_query(f"DELETE FROM employee WHERE emp_id = ?"
-        , tuple(new_emp_data["params"]))
+        , emp_data["params"])
 
     @staticmethod
-    def delete_branch_data(new_branch_data):
+    def delete_branch_data(branch_data):
         db.execute_query(f"DELETE FROM branch WHERE branch_id = ?"
-        , tuple(new_branch_data["params"]))
+        , branch_data["params"])
 
     @staticmethod
-    def delete_client_data(new_client_data):
+    def delete_client_data(client_data):
         db.execute_query(f"DELETE FROM client WHERE client_id = ?"
-        , tuple(new_client_data["params"]))
+        , client_data["params"])
 
     @staticmethod
-    def delete_works_with_data(new_works_with_data):
+    def delete_works_with_data(works_with_data):
         db.execute_query(f"DELETE FROM works_with WHERE emp_id = ?"\
         "AND client_id = ?"
-        , tuple(new_works_with_data["params"]))
+        , works_with_data["params"])
 
     @staticmethod
-    def delete_branch_supplier_data(new_branch_supplier_data):
+    def delete_branch_supplier_data(branch_supplier_data):
         db.execute_query(f"DELETE FROM branch_supplier WHERE branch_id = ?"\
         "AND supplier_name = ?"
-        , tuple(new_branch_supplier_data["params"]))
+        , branch_supplier_data["params"])

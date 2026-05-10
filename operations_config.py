@@ -146,5 +146,39 @@ OPERATIONS_CONFIG = {
     },
     
     # ==== DELETE DATA OPERATIONS ====
+    OperationsEnum.DELETE_EMPLOYEE_DATA: {
+        "DATA_SOURCE": True,
+        "DATA_OPERATION": True,
 
+        "SYSTEM_OPERATION": False
+    },
+
+    OperationsEnum.DELETE_BRANCH_DATA: {
+        "DATA_SOURCE": True,
+        "DATA_OPERATION": True,
+
+        "SYSTEM_OPERATION": False
+    },
+
+    OperationsEnum.DELETE_CLIENT_DATA: {
+        "DATA_SOURCE": True,
+        "DATA_OPERATION": True,
+
+        "SYSTEM_OPERATION": False
+    },
+
+    OperationsEnum.DELETE_WORKS_WITH_DATA: {
+        "DATA_SOURCE": True,
+        "DATA_OPERATION": True,
+
+        "SYSTEM_OPERATION": False
+    },
+
+    OperationsEnum.DELETE_BRANCH_SUPPLIER_DATA: {
+        "DATA_SOURCE": True,
+        "DATA_OPERATION": True,
+
+        "SYSTEM_OPERATION": False
+    },
+    
 }

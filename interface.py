@@ -417,3 +417,71 @@ SUPPLY TYPE: ({branch_supplier["supply_type"]})
                 print("Please enter a number corresponding to the operations.")
 
 
+    @staticmethod
+    def delete_emp_data():
+        emp_id = input("Enter employee ID: ").strip()
+        while not emp_id.isdigit():
+            emp_id = input("Enter employee ID Correctly e.g.(101): ").strip()
+
+        delete_data = {
+            "params": make_params(emp_id)
+        }
+
+        return delete_data
+
+    @staticmethod
+    def delete_branch_data():        
+        branch_id = input("Enter branch ID: ").strip()
+        while not branch_id.isdigit():
+            branch_id = input("Enter branch ID correctly e.g.(1,2,3,4...): ").strip()
+
+        delete_data = {
+            "params": make_params(branch_id)
+        }
+
+        return delete_data
+
+    @staticmethod
+    def delete_client_data():
+        client_id = input("Enter client ID: ").strip()
+        while not client_id.isdigit():
+            client_id = input("Enter client ID correctly e.g.(111): ").strip()
+
+        delete_data = {
+            "params": make_params(client_id)
+        }
+
+        return delete_data
+
+    @staticmethod
+    def delete_works_with_data():
+        emp_id = input("Enter employee ID: ").strip()
+        while not emp_id.isdigit():
+            emp_id = input("Enter employee ID Correctly e.g.(101): ").strip()
+
+        client_id = input("Enter client ID: ").strip()
+        while not client_id.isdigit():
+            client_id = input("Enter client ID correctly e.g.(111): ").strip()
+
+        delete_data = {
+            "params": make_params(emp_id, client_id)
+        }
+
+        return delete_data
+
+    @staticmethod
+    def delete_branch_supplier_data():
+        branch_id = input("Enter branch ID: ").strip()
+        while not branch_id.isdigit():
+            branch_id = input("Enter branch ID correctly e.g.(1,2,3,4...): ").strip()
+
+        supplier_name = input("Enter supplier name: ").strip().title()
+        while not supplier_name.isascii():
+            supplier_name = input("Enter supplier name correctly e.g.(Hammer mill): ").strip().title()
+
+        
+        delete_data = {
+            "params": make_params(branch_id, supplier_name)
+        }
+
+        return delete_data

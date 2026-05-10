@@ -29,6 +29,13 @@ class Registry:
             self.operations_enum.UPDATE_WORKS_WITH_DATA     :      self.controller.interface.update_works_with_data,
             self.operations_enum.UPDATE_BRANCH_SUPPLIER_DATA: self.controller.interface.update_branch_supplier_data,
 
+            # =====                                  DELETE DATA HANDLERS                                      =====
+            self.operations_enum.DELETE_EMPLOYEE_DATA       :             self.controller.interface.delete_emp_data,
+            self.operations_enum.DELETE_BRANCH_DATA         :          self.controller.interface.delete_branch_data,
+            self.operations_enum.DELETE_CLIENT_DATA         :          self.controller.interface.delete_client_data,
+            self.operations_enum.DELETE_WORKS_WITH_DATA     :      self.controller.interface.delete_works_with_data,
+            self.operations_enum.DELETE_BRANCH_SUPPLIER_DATA: self.controller.interface.delete_branch_supplier_data,
+            
             self.operations_enum.NAV_BACK                   :     self.controller.system_context.nav_back_operation
         }
         return DATA_SOURCE_HANDLERS
@@ -55,6 +62,13 @@ class Registry:
             self.operations_enum.UPDATE_CLIENT_DATA         :          self.controller.data_handler.update_client_data,
             self.operations_enum.UPDATE_WORKS_WITH_DATA     :      self.controller.data_handler.update_works_with_data,
             self.operations_enum.UPDATE_BRANCH_SUPPLIER_DATA: self.controller.data_handler.update_branch_supplier_data,
+
+            # =====                                 DELETE DATA HANDLERS                                   =====
+            self.operations_enum.DELETE_EMPLOYEE_DATA       :             self.controller.data_handler.delete_emp_data,
+            self.operations_enum.DELETE_BRANCH_DATA         :          self.controller.data_handler.delete_branch_data,
+            self.operations_enum.DELETE_CLIENT_DATA         :          self.controller.data_handler.delete_client_data,
+            self.operations_enum.DELETE_WORKS_WITH_DATA     :      self.controller.data_handler.delete_works_with_data,
+            self.operations_enum.DELETE_BRANCH_SUPPLIER_DATA: self.controller.data_handler.delete_branch_supplier_data,
         }
         return DATA_OPERATION_HANDLERS
 
