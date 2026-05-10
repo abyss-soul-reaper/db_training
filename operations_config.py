@@ -30,6 +30,13 @@ OPERATIONS_CONFIG = {
         "SYSTEM_OPERATION": True
     },
 
+    OperationsEnum.NAV_BACK: {
+        "DATA_SOURCE": True,
+        "DATA_OPERATION": False,
+
+        "SYSTEM_OPERATION": False
+    },
+
     # ==== ADD DATA OPERATIONS ====
     OperationsEnum.ADD_EMPLOYEE_DATA: {
         "DATA_SOURCE": True,

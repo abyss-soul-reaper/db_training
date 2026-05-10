@@ -8,6 +8,7 @@ class OperationsEnum(Enum):
     SHOW_DATA_DETAILS = "SHOW_DATA_DETAILS_OPERATION"
     UPDATE_DATA       =       "UPDATE_DATA_OPERATION"
     DELETE_DATA       =       "DELETE_DATA_OPERATION"
+    NAV_BACK          =               "NAVIGATE_BACK"
 
     # ====              ADD DATA OPERATIONS             ====
     ADD_EMPLOYEE_DATA        =        "ADD_EMPLOYEE_DATA"
@@ -44,7 +45,8 @@ OPERATIONS_ACTIONS = {
         OperationsEnum.ADD_DATA,
         OperationsEnum.SHOW_DATA_DETAILS,
         OperationsEnum.UPDATE_DATA,
-        OperationsEnum.DELETE_DATA
+        OperationsEnum.DELETE_DATA,
+        OperationsEnum.NAV_BACK
     ],
 
     # ==== ADD DATA OPERATIONS ====
@@ -53,7 +55,8 @@ OPERATIONS_ACTIONS = {
         OperationsEnum.ADD_BRANCH_DATA,
         OperationsEnum.ADD_CLIENT_DATA,
         OperationsEnum.ADD_WORKS_WITH_DATA,
-        OperationsEnum.ADD_BRANCH_SUPPLIER_DATA
+        OperationsEnum.ADD_BRANCH_SUPPLIER_DATA,
+        OperationsEnum.NAV_BACK
     ],
 
     # ==== SHOW DATA DETAILS OPERATIONS ====
@@ -62,7 +65,8 @@ OPERATIONS_ACTIONS = {
         OperationsEnum.SHOW_BRANCHES_DATA,
         OperationsEnum.SHOW_CLIENTS_DATA,
         OperationsEnum.SHOW_WORKS_WITH_DATA,
-        OperationsEnum.SHOW_BRANCHES_SUPPLIERS_DATA
+        OperationsEnum.SHOW_BRANCHES_SUPPLIERS_DATA,
+        OperationsEnum.NAV_BACK
     ],
 
     # ==== UPDATE DATA OPERATIONS ====
@@ -71,7 +75,8 @@ OPERATIONS_ACTIONS = {
         OperationsEnum.UPDATE_BRANCH_DATA,
         OperationsEnum.UPDATE_CLIENT_DATA,
         OperationsEnum.UPDATE_WORKS_WITH_DATA,
-        OperationsEnum.UPDATE_BRANCH_SUPPLIER_DATA
+        OperationsEnum.UPDATE_BRANCH_SUPPLIER_DATA,
+        OperationsEnum.NAV_BACK
     ],
 
     # ==== DELETE DATA OPERATIONS ====
@@ -80,7 +85,8 @@ OPERATIONS_ACTIONS = {
         OperationsEnum.DELETE_BRANCH_DATA,
         OperationsEnum.DELETE_CLIENT_DATA,
         OperationsEnum.DELETE_WORKS_WITH_DATA,
-        OperationsEnum.DELETE_BRANCH_SUPPLIER_DATA
+        OperationsEnum.DELETE_BRANCH_SUPPLIER_DATA,
+        OperationsEnum.NAV_BACK
     ]
 
 }

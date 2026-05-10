@@ -1,6 +1,6 @@
 from operations_enum import OperationsEnum
 
-class Status:
+class Operation:
     OPERATIONS             =        OperationsEnum.OPERATIONS
     ADD_OPERATION          =          OperationsEnum.ADD_DATA
     SHOW_DETAILS_OPERATION = OperationsEnum.SHOW_DATA_DETAILS

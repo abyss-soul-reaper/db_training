@@ -416,8 +416,4 @@ SUPPLY TYPE: ({branch_supplier["supply_type"]})
             except ValueError:
                 print("Please enter a number corresponding to the operations.")
 
-    # =====     GENERIC INPUT FUCNTION DEPENDING ON PROMPT      =====
-    @staticmethod
-    def input_handler(prompt):
-        data = input(prompt)
-        return data
+

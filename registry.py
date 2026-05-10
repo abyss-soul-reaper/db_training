@@ -1,5 +1,4 @@
 from operations_enum import OperationsEnum
-from validation import *
 
 class Registry:
     def __init__(self, controller):
@@ -29,6 +28,8 @@ class Registry:
             self.operations_enum.UPDATE_CLIENT_DATA         :          self.controller.interface.update_client_data,
             self.operations_enum.UPDATE_WORKS_WITH_DATA     :      self.controller.interface.update_works_with_data,
             self.operations_enum.UPDATE_BRANCH_SUPPLIER_DATA: self.controller.interface.update_branch_supplier_data,
+
+            self.operations_enum.NAV_BACK                   :     self.controller.system_context.nav_back_operation
         }
         return DATA_SOURCE_HANDLERS
 
@@ -58,20 +59,15 @@ class Registry:
         return DATA_OPERATION_HANDLERS
 
     def system_operation_handler(self):
-        return self.controller.system_context.change_context_status
-
+        return self.controller.system_context.change_context_operation
 
         # SYSTEM_OPERATION_HANDLERS = {
-        #     self.operations_enum.ADD_DATA: self.controller.system_context.change_context_status
+        #     self.operations_enum.ADD_DATA         : self.controller.system_context.change_context_operation,
+        #     self.operations_enum.SHOW_DATA_DETAILS: self.controller.system_context.change_context_operation,
+        #     self.operations_enum.UPDATE_DATA      : self.controller.system_context.change_context_operation,
+        #     self.operations_enum.DELETE_DATA      : self.controller.system_context.change_context_operation,
+        #     self.operations_enum.NAV_BACK         :       self.controller.system_context.nav_back_operation
         # }
         # return SYSTEM_OPERATION_HANDLERS
 
-    def validate_handlers(self):
-        VALIDATE_HANDLERS = {
-            "name"  :    validate_name,
-            "number":  validate_number,
-            "date"  :    validate_date,
-            "sex"   :     validate_sex
-        }
-        
-        return VALIDATE_HANDLERS
+
